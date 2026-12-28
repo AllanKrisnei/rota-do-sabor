@@ -1,6 +1,8 @@
 package main.java.br.edu.ifs.delivery.dominio.model;
 
 import main.java.br.edu.ifs.delivery.excecoes.EntidadeNaoEncontradaException;
+import main.java.br.edu.ifs.delivery.excecoes.OperacaoInvalidaException;
+import main.java.br.edu.ifs.delivery.excecoes.ValidacaoException;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -56,7 +58,11 @@ public class Cliente {
     }
 
     public boolean jaUsouCupom(String codigo) {
-        if (codigo == null || codigo.isBlank() || this.cuponsUsados == null) {
+        if (codigo == null || codigo.isBlank()) {
+            throw new ValidacaoException("Código do cupom não pode ser vazio.");
+        }
+
+        if (this.cuponsUsados == null) {
             return false;
         }
 
@@ -66,7 +72,7 @@ public class Cliente {
 
     public void registrarUsoCupom(String codigo) {
         if (codigo == null || codigo.isBlank()) {
-            return;
+            throw new ValidacaoException("Código do cupom não pode ser vazio.");
         }
 
         if (this.cuponsUsados == null) {
@@ -74,7 +80,12 @@ public class Cliente {
         }
 
         String codigoNormalizado = codigo.trim().toUpperCase();
+        if (this.cuponsUsados.contains(codigoNormalizado)) {
+            throw new OperacaoInvalidaException("Cliente já utilizou este cupom.");
+        }
+
         this.cuponsUsados.add(codigoNormalizado);
     }
+
 
 }
