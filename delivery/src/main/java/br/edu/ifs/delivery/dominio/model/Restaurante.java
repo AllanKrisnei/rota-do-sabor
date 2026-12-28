@@ -1,5 +1,7 @@
 package main.java.br.edu.ifs.delivery.dominio.model;
 
+import main.java.br.edu.ifs.delivery.excecoes.EntidadeNaoEncontradaException;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,7 +39,13 @@ public class Restaurante {
     }
 
     public Produto buscarProduto(int id){
-        return cardapio.get(id);
+
+        for (Produto produto : cardapio){
+            if (produto.getId() == id){
+                return produto;
+            }
+        }
+        throw new  EntidadeNaoEncontradaException("Esse id não partence a nenhum produto");
     }
 
     public void setTaxaEntrega(Double taxaEntrega) {
