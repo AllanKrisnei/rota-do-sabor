@@ -10,11 +10,10 @@ public class Restaurante {
     private Double taxaEntrega;
     private List<Produto> cardapio = new ArrayList<>();
 
-    public Restaurante(int id, String nome, double preco, boolean disponivel, int id1, String nome1, Double taxaEntrega, List<Produto> cardapio) {
+    public Restaurante(int id, String nome, double preco, boolean disponivel, int id1, String nome1, Double taxaEntrega) {
         this.id = id1;
         this.nome = nome1;
         this.taxaEntrega = taxaEntrega;
-        this.cardapio = cardapio;
     }
 
     public int getId() {
