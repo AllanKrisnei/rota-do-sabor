@@ -1,7 +1,7 @@
 package main.java.br.edu.ifs.delivery.dominio.enums;
 
 public enum StatusPedido {
-   CRIADO,
+    CRIADO,
     CONFIRMADO,
     EM_PREPARO,
     PRONTO,

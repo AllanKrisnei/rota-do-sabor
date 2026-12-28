@@ -16,6 +16,10 @@ public class Cupom {
         this.limiteUtilizacoes = limiteUtilizacoes;
     }
 
+    public String getCodigo() {
+        return codigo;
+    }
+    
     public double getDesconto() {
         return desconto;
     }
