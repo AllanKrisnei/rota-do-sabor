@@ -7,6 +7,9 @@ import main.java.br.edu.ifs.delivery.excecoes.EstadoInvalidoException;
 import main.java.br.edu.ifs.delivery.excecoes.OperacaoInvalidaException;
 import main.java.br.edu.ifs.delivery.excecoes.RecursoIndisponivelException;
 import main.java.br.edu.ifs.delivery.excecoes.ValidacaoException;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -109,9 +112,19 @@ public class Pedido {
     public void definirEndereco(Endereco endereco) {
         garantirEstado(StatusPedido.CRIADO);
 
-        if (endereco == null) throw new ValidacaoException("Endereço de entrega não pode ser nulo.");
+        if (endereco == null) {
+            throw new ValidacaoException("Endereço de entrega não pode ser nulo.");
+        }
 
-        this.enderecoEntrega = cliente.buscarEndereco(endereco.getId());
+        Endereco enderecoCliente = cliente.buscarEndereco(endereco.getId());
+        this.enderecoEntrega = new Endereco(
+                enderecoCliente.getId(),
+                enderecoCliente.getRua(),
+                enderecoCliente.getNumero(),
+                enderecoCliente.getBairro(),
+                enderecoCliente.getCidade(),
+                enderecoCliente.getComplemento()
+        );
     }
 
     public void definirFormaPagamento(FormaPagamento formaPagamento) {
@@ -164,8 +177,12 @@ public class Pedido {
             return this.total;
         }
 
-        double subtotal = calcularSubtotal();
-        this.total = Math.max(0.0, subtotal - desconto) + taxaEntrega;
+        double subtotal = arredondar(calcularSubtotal());
+        double taxaArredondada = arredondar(this.taxaEntrega);
+        double descontoArredondado = arredondar(Math.min(this.desconto, subtotal));
+        this.taxaEntrega = taxaArredondada;
+        this.desconto = descontoArredondado;
+        this.total = arredondar(Math.max(0.0, subtotal - descontoArredondado) + taxaArredondada);
         return this.total;
     }
 
@@ -275,6 +292,13 @@ public class Pedido {
         if (this.status != esperado) {
             throw new EstadoInvalidoException("Operação permitida apenas no status " + esperado + ". Status atual: " + this.status);
         }
+    }
+
+    private double arredondar(double valor) {
+        if(Double.isNaN(valor) || Double.isInfinite(valor)) {
+            return 0.0;
+        }
+        return BigDecimal.valueOf(valor).setScale(2, RoundingMode.HALF_UP).doubleValue();
     }
 
     public int getId() {

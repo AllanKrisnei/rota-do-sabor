@@ -12,9 +12,9 @@ public class Restaurante {
     private Double taxaEntrega;
     private List<Produto> cardapio = new ArrayList<>();
 
-    public Restaurante(int id, String nome, double preco, boolean disponivel, int id1, String nome1, Double taxaEntrega) {
-        this.id = id1;
-        this.nome = nome1;
+    public Restaurante(int id, String nome, Double taxaEntrega) {
+        this.id = id;
+        this.nome = nome;
         this.taxaEntrega = taxaEntrega;
     }
 
@@ -34,18 +34,17 @@ public class Restaurante {
         return cardapio;
     }
 
-    public void adicionarProduto(Produto produto){
+    public void adicionarProduto(Produto produto) {
         cardapio.add(produto);
     }
 
-    public Produto buscarProduto(int id){
-
-        for (Produto produto : cardapio){
-            if (produto.getId() == id){
+    public Produto buscarProduto(int id) {
+        for (Produto produto : cardapio) {
+            if (produto.getId() == id) {
                 return produto;
             }
         }
-        throw new  EntidadeNaoEncontradaException("Esse id não partence a nenhum produto");
+        throw new EntidadeNaoEncontradaException("Esse id não pertence a nenhum produto");
     }
 
     public void setTaxaEntrega(Double taxaEntrega) {

@@ -70,7 +70,7 @@ public class Cupom {
             return false;
         }
 
-        return codigoLimpo.matches("[A-Z0-9_-]{4,20}");
+        return codigoLimpo.matches("[A-Z]{4}[0-9]{4}");
     }
 
 }
